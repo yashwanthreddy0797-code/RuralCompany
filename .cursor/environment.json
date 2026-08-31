@@ -1,0 +1,16 @@
+{
+  "name": "RuralCompany (Flutter)",
+  "install": "bash scripts/cloud-setup.sh",
+  "terminals": [
+    {
+      "name": "flutter-web",
+      "command": "export PATH=\"$HOME/flutter/bin:$PATH\" && flutter run -d web-server --web-port 8080 --web-hostname 0.0.0.0"
+    }
+  ],
+  "ports": [
+    {
+      "name": "Flutter web",
+      "port": 8080
+    }
+  ]
+}
