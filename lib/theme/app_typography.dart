@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 
-/// Typography system built on Inter, with Noto Sans fallbacks so Telugu and
-/// Hindi (Devanagari) glyphs always render correctly.
+/// Typography system built on Inter (bundled), with Noto Sans fallbacks so
+/// Telugu and Hindi (Devanagari) glyphs always render correctly. Fonts are
+/// bundled as assets (see pubspec.yaml) — no runtime network fetch, so text
+/// always paints on the first frame.
 class AppText {
   AppText._();
 
   /// Fallback families that cover Telugu + Devanagari scripts.
-  static final List<String> _fallback = <String>[
-    GoogleFonts.notoSansTelugu().fontFamily!,
-    GoogleFonts.notoSansDevanagari().fontFamily!,
+  static const List<String> _fallback = <String>[
+    'NotoSansTelugu',
+    'NotoSansDevanagari',
   ];
 
   static TextStyle _base({
@@ -21,13 +22,15 @@ class AppText {
     Color color = AppColors.ink,
     double letterSpacing = -0.1,
   }) {
-    return GoogleFonts.inter(
+    return TextStyle(
+      fontFamily: 'Inter',
+      fontFamilyFallback: _fallback,
       fontSize: size,
       fontWeight: weight,
       height: height,
       color: color,
       letterSpacing: letterSpacing,
-    ).copyWith(fontFamilyFallback: _fallback);
+    );
   }
 
   static TextStyle get display =>

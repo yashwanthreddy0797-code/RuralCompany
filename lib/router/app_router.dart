@@ -40,20 +40,23 @@ import 'routes.dart';
 final _rootKey = GlobalKey<NavigatorState>();
 final _shellKey = GlobalKey<NavigatorState>();
 
-/// Fade + slight slide transition for pushed routes.
+/// Transform-only slide transition for pushed routes.
+///
+/// We deliberately avoid a [FadeTransition] here: on Flutter web (CanvasKit) an
+/// opacity save-layer can raster-cache the first frame of a route *before* its
+/// text glyphs are rasterized, leaving the body blank until the next repaint.
+/// A pure transform slide has no such save-layer, so text paints reliably.
 CustomTransitionPage<T> _page<T>(Widget child, GoRouterState state) {
   return CustomTransitionPage<T>(
     key: state.pageKey,
     child: child,
-    transitionDuration: const Duration(milliseconds: 260),
+    transitionDuration: const Duration(milliseconds: 240),
+    reverseTransitionDuration: const Duration(milliseconds: 200),
     transitionsBuilder: (context, animation, secondary, child) {
       final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
-      return FadeTransition(
-        opacity: curved,
-        child: SlideTransition(
-          position: Tween(begin: const Offset(0, 0.02), end: Offset.zero).animate(curved),
-          child: child,
-        ),
+      return SlideTransition(
+        position: Tween(begin: const Offset(0.06, 0), end: Offset.zero).animate(curved),
+        child: child,
       );
     },
   );
